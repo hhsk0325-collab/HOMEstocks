@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef6f1;
+  --color-brand-100: #d6ebdd;
+  --color-brand-500: #3f8f62;
+  --color-brand-600: #2f7a50;
+  --color-brand-700: #256140;
+  --color-surface: #f5f6f4;
+  --color-ink: #1c1c1e;
+  --color-ink-2: #6b6b70;
+  --color-line: #e6e6e8;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
