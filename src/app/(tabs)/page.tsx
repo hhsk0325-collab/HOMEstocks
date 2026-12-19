@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, Bell, Camera, Package, ShoppingCart } from "lucide-react";
+import { AlertTriangle, Camera, Package, ShoppingCart, UserRound } from "lucide-react";
 import { Card, PageHeader, PreviewNotice, SectionTitle, StatusBadge } from "@/components/ui";
 import { sampleInventory, sampleMessages, samplePurchases, sampleShopping } from "@/lib/sample-data";
 import { stockStatus } from "@/lib/types";
@@ -18,9 +18,9 @@ export default function HomePage() {
         subtitle="家族の暮らしを、もっと便利に。"
         title="HOME STOCK"
         action={
-          <button aria-label="お知らせ" className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink">
-            <Bell size={20} />
-          </button>
+          <Link href="/settings" aria-label="設定" className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink active:opacity-70">
+            <UserRound size={20} />
+          </Link>
         }
       />
       <PreviewNotice />
