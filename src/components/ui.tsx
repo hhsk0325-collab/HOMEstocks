@@ -55,11 +55,3 @@ export function EmptyState({ icon, title, text }: { icon: React.ReactNode; title
     </div>
   );
 }
-
-export function PreviewNotice() {
-  return (
-    <p className="mx-5 mb-4 rounded-xl bg-brand-50 px-3 py-2 text-[12px] leading-relaxed text-brand-700">
-      プレビュー表示中：表示しているのはサンプルデータです。データベース接続は次の工程で実装します。
-    </p>
-  );
-}

@@ -19,14 +19,16 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     }
   }, [loading, user, pathname, router]);
 
-  if (isSupabaseConfigured && (loading || !user)) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center bg-surface">
-        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[18px] bg-brand-600 text-white">
-          <Package size={32} strokeWidth={1.8} />
-        </div>
-      </div>
-    );
-  }
+  if (isSupabaseConfigured && (loading || !user)) return <Splash />;
   return <>{children}</>;
+}
+
+export function Splash() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-surface">
+      <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-[18px] bg-brand-600 text-white">
+        <Package size={32} strokeWidth={1.8} />
+      </div>
+    </div>
+  );
 }
