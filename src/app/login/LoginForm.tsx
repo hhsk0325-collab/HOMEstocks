@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Package } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { BASE_PATH, isSupabaseConfigured } from "@/lib/supabase/env";
+import { useAuth } from "@/components/AuthProvider";
 
 type Mode = "signin" | "signup";
 
@@ -21,13 +22,22 @@ const errorText = (msg: string) => {
 export default function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") ?? "/";
+  const rawNext = params.get("next") ?? "/";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+  const { user } = useAuth();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(params.get("error") === "confirm" ? "確認リンクが無効か期限切れです。もう一度お試しください。" : "");
+  const [error, setError] = useState(
+    params.get("error_description") || params.get("error") ? "確認リンクが無効か期限切れです。メールアドレスとパスワードでログインをお試しください。" : "",
+  );
+
+  // ログイン済みになったら元の画面へ（確認メールのリンクから戻った場合も含む）
+  useEffect(() => {
+    if (user) router.replace(next);
+  }, [user, next, router]);
   const [info, setInfo] = useState("");
 
   async function onSubmit(e: React.FormEvent) {
@@ -41,22 +51,17 @@ export default function LoginForm() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        router.replace(next.startsWith("/") ? next : "/");
-        router.refresh();
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
             data: { display_name: name.trim() },
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+            emailRedirectTo: `${window.location.origin}${BASE_PATH}/login/`,
           },
         });
         if (error) throw error;
-        if (data.session) {
-          router.replace(next.startsWith("/") ? next : "/");
-          router.refresh();
-        } else {
+        if (!data.session) {
           setInfo(`${email} に確認メールを送りました。メール内のリンクを開くと登録が完了します。`);
           setMode("signin");
         }
